@@ -2,172 +2,194 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SWAYX6 FF SENSI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#030916;color:white;
- font-family:Arial,sans-serif;
- padding:18px;
-}
-.app{max-width:850px;margin:auto}
-header{text-align:center;padding:25px 5px}
-.logo{font-size:38px;font-weight:1000;color:#fff;
- text-shadow:0 0 15px #008cff,0 0 30px #008cff}
-.logo span{color:#20e5ff}
-header p{color:#7bdcff;letter-spacing:3px;font-size:11px}
-.hero,.panel{
- background:linear-gradient(140deg,#102c52,#071225);
- border:1px solid #087cff;border-radius:18px;
- padding:20px;margin-bottom:16px;
- box-shadow:0 0 18px #007bff22;
-}
-.hero h2{margin:0 0 8px}
-.hero p{color:#9db9d8;font-size:13px;line-height:1.5}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cat{
- background:#0b1b35;border:1px solid #087cff;
- color:white;padding:18px 8px;border-radius:13px;
- font-weight:bold;cursor:pointer;
-}
-.cat.active{background:linear-gradient(120deg,#0756b8,#00bde8);
- box-shadow:0 0 18px #00aaff}
-input,select{
- background:#061329;color:white;border:1px solid #1764a5;
- border-radius:9px;padding:12px;width:100%;margin:6px 0;
-}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.preset{background:#0b1b35;border:1px solid #174875;
- padding:13px;border-radius:12px}
-.preset h3{font-size:14px;color:#52dfff}
-.values{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.val{background:#061329;text-align:center;padding:9px 2px;border-radius:7px}
-.val b{display:block;color:#26dfff;font-size:16px}
-.val small{font-size:9px;color:#9bb4d3}
-.copy{
- width:100%;padding:11px;margin-top:12px;
- border:0;border-radius:8px;background:#13caff;
- color:#00152b;font-weight:bold;cursor:pointer
-}
-.note{color:#8ba5c5;font-size:11px;line-height:1.5}
-@media(max-width:560px){
- .categories{grid-template-columns:1fr}
- .grid{grid-template-columns:1fr}
- .cat{padding:14px}
-}
+body{margin:0;background:#030817;color:white;font-family:Arial,sans-serif;padding:15px}
+main{max-width:650px;margin:auto}
+header{text-align:center;padding:25px 0}
+.logo{font-size:35px;font-weight:1000;text-shadow:0 0 18px #008cff}
+.logo span{color:#20dfff}
+header p{color:#72cfff;font-size:10px;letter-spacing:3px}
+.panel{background:linear-gradient(140deg,#102b50,#071326);border:1px solid #087cff;border-radius:17px;padding:17px;margin:14px 0}
+input,select{width:100%;padding:13px;margin:6px 0;background:#061329;color:white;border:1px solid #1764a5;border-radius:9px}
+.brands,.models{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.brand,.model{padding:12px 5px;background:#0b1c38;border:1px solid #087cff;color:white;border-radius:9px;cursor:pointer}
+.brand.active{background:#087bdb}
+.model{font-size:12px}
+#modelList{margin-top:8px}
+.sensi{background:#06152c;border:1px solid #087cff;border-radius:15px;padding:16px;margin-top:12px}
+.sensi h2{text-align:center;color:#35dfff}
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.value{background:#102744;border-radius:9px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.value b{color:#31dfff;font-size:18px}
+.btn{width:100%;padding:13px;border:0;border-radius:9px;background:#10bff5;color:#00152b;font-weight:bold;cursor:pointer;margin-top:10px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav button{background:#12345b;color:white;border:1px solid #168aff;border-radius:9px;padding:12px}
+.small{color:#93b4d5;font-size:11px;line-height:1.5}
+.hidden{display:none}
+@media(max-width:400px){.brands{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<div class="app">
+<main>
 <header>
- <div class="logo">SWAYX6 <span>FF</span> SENSI</div>
- <p>BLUE DANGER MODE • HEADSHOT SETTINGS</p>
+ <div class="logo">SWAYX6 <span>FF</span></div>
+ <p>ALL DEVICE • FREESTYLE SENSI</p>
 </header>
 
-<section class="hero">
- <h2>🔥 FIND YOUR HEADSHOT SENSI</h2>
- <p>Choose your device category and play style.
- Explore 100 sensitivity presets in each category.</p>
-</section>
-
-<div class="categories">
- <button class="cat active" data-cat="MEDIUM DEVICE">⚡ MEDIUM DEVICE</button>
- <button class="cat" data-cat="PREMIUM DEVICE">💎 PREMIUM DEVICE</button>
- <button class="cat" data-cat="YOUR MOBILE">📱 YOUR MOBILE</button>
-</div>
-
 <section class="panel">
- <h3 id="heading">MEDIUM DEVICE SENSI</h3>
- <input id="phone" placeholder="Enter your mobile model" style="display:none">
- <input id="search" placeholder="Search sensitivity preset...">
- <select id="style">
-  <option>All Styles</option>
-  <option>One Tap</option>
-  <option>Drag Headshot</option>
-  <option>Fast Drag</option>
- </select>
- <div class="grid" id="results"></div>
- <p class="note">Sensitivity is a starting point, not a guaranteed headshot. Adjust according to your phone, FPS, DPI and HUD.</p>
+ <h3>📱 SELECT YOUR BRAND</h3>
+ <div class="brands" id="brands"></div>
+ <h3>🔍 SEARCH YOUR MOBILE MODEL</h3>
+ <input id="modelSearch" placeholder="Enter any mobile model...">
+ <div class="models" id="modelList"></div>
+ <button class="btn" id="selectModel">SELECT THIS DEVICE</button>
 </section>
-</div>
+
+<section class="panel hidden" id="sensiPanel">
+ <p class="small">YOUR SELECTED DEVICE</p>
+ <h2 id="deviceName" style="color:#35dfff"></h2>
+ <select id="style">
+  <option value="All">All Freestyle Types</option>
+  <option value="One Tap">One Tap</option>
+  <option value="Drag Headshot">Drag Headshot</option>
+  <option value="Fast Drag">Fast Drag</option>
+ </select>
+ <div class="sensi">
+  <p class="small" style="text-align:center">SWAYX6 EXCLUSIVE SETTINGS</p>
+  <h2 id="presetName">HEADSHOT #01</h2>
+  <div class="values" id="values"></div>
+  <button class="btn" id="copy">COPY SENSITIVITY</button>
+  <div class="nav">
+   <button id="prev">← PREVIOUS</button>
+   <button id="next">NEXT →</button>
+  </div>
+  <p class="small" id="counter" style="text-align:center"></p>
+ </div>
+ <p class="small">Settings are starting points. Test in training mode and adjust for your device, FPS and HUD.</p>
+</section>
+</main>
 
 <script>
-let category="MEDIUM DEVICE";
-const styles=["One Tap","Drag Headshot","Fast Drag"];
+const brands=[
+"Samsung","Apple iPhone","Realme","Redmi","Xiaomi","POCO",
+"Vivo","iQOO","OPPO","OnePlus","Motorola","Infinix",
+"TECNO","Nothing","Google Pixel","ASUS","Sony","Nokia",
+"Honor","Huawei","Lava","Micromax","Itel","Other"
+];
 
-function preset(i){
- let base=category==="PREMIUM DEVICE"?175:
-          category==="YOUR MOBILE"?168:160;
- let shift=(i*7)%25;
- return {
-  name:styles[(i-1)%3]+" #"+i,
-  style:styles[(i-1)%3],
-  values:[
-   Math.min(200,base+shift),
-   Math.min(200,base-8+shift),
-   Math.min(200,base-18+shift),
-   Math.min(200,base-27+shift),
-   Math.min(200,base-42+shift),
-   Math.min(200,base-12+shift)
-  ]
- };
+const models={
+"Samsung":["Galaxy S25 Ultra","Galaxy S25+","Galaxy S25","Galaxy S24 Ultra","Galaxy A56","Galaxy A36","Galaxy A26","Galaxy M56","Galaxy F55"],
+"Apple iPhone":["iPhone 17 Pro Max","iPhone 17 Pro","iPhone 17","iPhone 16 Pro Max","iPhone 16 Pro","iPhone 16","iPhone 15 Pro","iPhone 15","iPhone 14"],
+"Realme":["GT 7 Pro","GT 6","GT 6T","14 Pro+","14 Pro","14x","Narzo 70","Narzo 70 Pro","C75"],
+"Redmi":["Note 14 Pro+","Note 14 Pro","Note 14","Note 13 Pro","13C","A4"],
+"Xiaomi":["15 Ultra","15","14 Ultra","14T Pro","14T"],
+"POCO":["F7 Ultra","F7 Pro","X7 Pro","X6 Pro","M7 Pro"],
+"Vivo":["X200 Pro","X200","V50","V40","T4","Y300"],
+"iQOO":["13","12","Neo 10","Z10","Z9"],
+"OPPO":["Find X8 Pro","Reno 13 Pro","Reno 13","Reno 12","A5 Pro"],
+"OnePlus":["13","13R","12","12R","Nord 4","Nord CE4"],
+"Motorola":["Edge 60 Pro","Edge 50 Fusion","G85","G45"],
+"Infinix":["GT 30 Pro","Note 50 Pro","Hot 50 Pro"],
+"TECNO":["Camon 40 Pro","Pova 6 Pro","Spark 30 Pro"],
+"Nothing":["Phone 3","Phone 2a Plus","Phone 2a"],
+"Google Pixel":["Pixel 10 Pro","Pixel 9 Pro","Pixel 8a"],
+"ASUS":["ROG Phone 9","ROG Phone 8"],
+"Sony":["Xperia 1 VI","Xperia 10 VI"],
+"Nokia":["G42","C32"],
+"Honor":["Magic 7 Pro","X9c"],
+"Huawei":["Pura 70","Nova 13"],
+"Lava":["Agni 3","Blaze 3"],
+"Micromax":["IN Note 2"],
+"Itel":["S25 Ultra","P55"],
+"Other":[]
+};
+
+let brand="Samsung",device="",number=1;
+const types=["One Tap","Drag Headshot","Fast Drag"];
+const labels=["General","Red Dot","2x Scope","4x Scope","Sniper","Free Look"];
+
+function makeBrands(){
+ document.getElementById("brands").innerHTML=brands.map(b=>
+ `<button class="brand ${brand===b?"active":""}" data-brand="${b}">${b}</button>`
+ ).join("");
+ document.querySelectorAll(".brand").forEach(b=>b.onclick=()=>{
+  brand=b.dataset.brand;
+  makeBrands();showModels();
+ });
 }
+function showModels(){
+ let q=document.getElementById("modelSearch").value.toLowerCase();
+ let list=(models[brand]||[]).filter(m=>m.toLowerCase().includes(q));
+ document.getElementById("modelList").innerHTML=list.map(m=>
+ `<button class="model">${m}</button>`
+ ).join("");
+ document.querySelectorAll(".model").forEach(b=>b.onclick=()=>{
+  document.getElementById("modelSearch").value=b.textContent;
+ });
+}
+document.getElementById("modelSearch").oninput=showModels;
 
-function render(){
- document.getElementById("heading").textContent=category+" SENSI";
- document.getElementById("phone").style.display=
- category==="YOUR MOBILE"?"block":"none";
-
- let q=document.getElementById("search").value.toLowerCase();
- let filter=document.getElementById("style").value;
- let html="";
-
- for(let i=1;i<=100;i++){
-  let p=preset(i);
-  if(!p.name.toLowerCase().includes(q))continue;
-  if(filter!=="All Styles"&&p.style!==filter)continue;
-
-  let labels=["General","Red Dot","2x Scope","4x Scope","Sniper","Free Look"];
-  html+=`<div class="preset">
-   <h3>${p.name}</h3>
-   <div class="values">
-    ${p.values.map((v,j)=>`
-     <div class="val"><b>${v}</b><small>${labels[j]}</small></div>
-    `).join("")}
-   </div>
-   <button class="copy" onclick="copyPreset(${i})">COPY SENSITIVITY</button>
-  </div>`;
+function seed(s){
+ let h=2166136261;
+ for(let c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
+ return h>>>0;
+}
+function settings(i){
+ let h=seed(brand+"|"+device);
+ let a=[];
+ for(let j=0;j<6;j++){
+  let x=(h+i*7919+j*104729+i*j*313)>>>0;
+  a.push(100+(x%101));
  }
- document.getElementById("results").innerHTML=
- html||"<p>No preset found.</p>";
+ return a;
 }
-
-function copyPreset(i){
- let p=preset(i);
- let phone=document.getElementById("phone").value;
- let labels=["General","Red Dot","2x Scope","4x Scope","Sniper","Free Look"];
- let txt="SWAYX6 FF SENSI\n"+category+
- (phone?"\nMobile: "+phone:"")+"\n"+p.name+"\n";
- p.values.forEach((v,j)=>txt+=labels[j]+": "+v+"\n");
+function currentType(){
+ return types[(number-1)%3];
+}
+function draw(){
+ let vals=settings(number);
+ document.getElementById("presetName").textContent=currentType()+" #"+number;
+ document.getElementById("values").innerHTML=labels.map((l,i)=>
+ `<div class="value"><span>${l}</span><b>${vals[i]}</b></div>`
+ ).join("");
+ document.getElementById("counter").textContent="SENSITIVITY "+number+" / 120";
+}
+function change(n){
+ number=Math.max(1,Math.min(120,n));
+ let filter=document.getElementById("style").value;
+ if(filter!=="All"){
+  while(currentType()!==filter&&number<120)number++;
+  while(currentType()!==filter&&number>1)number--;
+ }
+ draw();
+}
+document.getElementById("selectModel").onclick=()=>{
+ let name=document.getElementById("modelSearch").value.trim();
+ if(!name){alert("Please enter your phone model");return}
+ device=name;
+ number=1;
+ document.getElementById("deviceName").textContent=brand+" "+device;
+ document.getElementById("sensiPanel").classList.remove("hidden");
+ draw();
+ document.getElementById("sensiPanel").scrollIntoView({behavior:"smooth"});
+};
+document.getElementById("next").onclick=()=>change(number+1);
+document.getElementById("prev").onclick=()=>change(number-1);
+document.getElementById("style").onchange=()=>change(1);
+document.getElementById("copy").onclick=()=>{
+ let vals=settings(number);
+ let txt="SWAYX6 FF SENSI\n"+brand+" "+device+"\n"+currentType()+" #"+number+"\n";
+ labels.forEach((l,i)=>txt+=l+": "+vals[i]+"\n");
  if(navigator.clipboard){
-  navigator.clipboard.writeText(txt)
-   .then(()=>alert("Sensitivity copied!"))
-   .catch(()=>prompt("Copy sensitivity:",txt));
- }else prompt("Copy sensitivity:",txt);
-}
-
-document.querySelectorAll(".cat").forEach(btn=>{
- btn.onclick=()=>{
-  category=btn.dataset.cat;
-  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  render();
- };
-});
-document.getElementById("search").oninput=render;
-document.getElementById("style").onchange=render;
-render();
+  navigator.clipboard.writeText(txt).then(()=>alert("Sensitivity copied!"))
+  .catch(()=>prompt("Copy settings",txt));
+ }else prompt("Copy settings",txt);
+};
+makeBrands();
+showModels();
 </script>
 </body>
 </html>
