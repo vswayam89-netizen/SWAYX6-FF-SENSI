@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>SWAYX6 FF | Premium Sensi Hub</title>
+<style>
+:root{--bg:#030711;--panel:#071326;--blue:#087bff;--cyan:#20d7ff;--line:#126bdb;--text:#f5f9ff;--muted:#a8bad3;--gold:#ffd23f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b78 0%,#050b18 45%,#02050c 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#030914ed;backdrop-filter:blur(14px);border-bottom:1px solid #087bff88}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:1000;font-size:25px;font-style:italic}.crest{width:43px;height:43px;border:2px solid var(--blue);border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:24px;box-shadow:0 0 18px #087bff88}.brand em{color:var(--cyan);font-style:normal}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:1px;text-align:right}
+nav{display:flex;gap:26px;color:#dceaff;font-weight:700;font-size:14px}nav a:hover{color:var(--cyan)}.login,.cta,.buy{border:0;border-radius:12px;background:linear-gradient(110deg,#0756d9,#09aaff);color:white;font-weight:900;box-shadow:0 0 22px #087bff66;cursor:pointer;padding:13px 22px}
+.hero{position:relative;overflow:hidden;min-height:390px;display:flex;align-items:center;border-bottom:1px solid #087bff99;background:linear-gradient(90deg,#030916 5%,#061b3a 58%,#06152c 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}.hero:before{width:500px;height:500px;right:-40px;top:-100px;background:radial-gradient(circle,#087bff55,transparent 68%)}.hero:after{width:350px;height:350px;left:28%;bottom:-250px;border:2px solid #20d7ff66;box-shadow:0 0 90px #087bff}
+.hero-inner{position:relative;z-index:1;padding:55px 0;width:100%}.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:3px}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.95;margin:14px 0;text-transform:uppercase;font-style:italic;text-shadow:0 0 28px #087bff88}.hero h1 span{color:var(--cyan)}.hero p{color:#d0e2ff;font-size:18px;max-width:560px;line-height:1.6}.perks{display:flex;gap:22px;flex-wrap:wrap;margin:24px 0;color:#e9f5ff;font-weight:800}.perks span:before{content:"✦";color:var(--gold);margin-right:8px}.hero-art{position:absolute;right:5%;bottom:-10px;width:34%;height:88%;display:grid;place-items:center;color:#9fdcff;font-size:clamp(90px,18vw,210px);text-shadow:0 0 35px #087bff,0 0 80px #087bff;opacity:.9}
+section{padding:54px 0}.section-title{text-align:center;font-size:clamp(26px,4vw,38px);font-weight:1000;font-style:italic;margin:0 0 8px}.section-title span{color:var(--cyan)}.sub{text-align:center;color:var(--muted);margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.card{background:linear-gradient(160deg,#0a1b35,#030914 70%);border:1px solid #168bff;border-radius:18px;padding:22px 14px;text-align:center;box-shadow:0 0 20px #087bff25;transition:.2s}.card:hover{transform:translateY(-6px);box-shadow:0 0 28px #087bff66}.device{font-size:40px;margin:2px 0 12px;color:var(--cyan);font-weight:1000}.card h3{font-size:18px;margin:6px 0}.card p{color:var(--muted);font-size:13px;min-height:30px}.price{font-size:25px;color:var(--gold);font-weight:1000;margin:14px}.buy{width:100%;padding:12px 8px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}.feature{border:1px solid #126bdb;background:#071326;border-radius:14px;padding:18px;text-align:center}.feature b{display:block;margin:7px 0}.feature small{color:var(--muted)}.feature i{font-style:normal;font-size:27px;color:var(--cyan)}
+.howpay{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{border:1px solid #087bff;border-radius:18px;background:linear-gradient(145deg,#0a1c37,#030914);padding:26px;box-shadow:0 0 25px #087bff22}.panel h2{margin:0 0 18px;font-size:27px}.steps{list-style:none;padding:0;margin:0;display:grid;gap:16px}.steps li{display:flex;align-items:center;gap:12px;color:#e4efff}.num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:var(--blue);font-weight:900}.paybox{text-align:center}.qr{width:190px;height:190px;margin:15px auto;border:2px dashed #29baff;border-radius:14px;background:#fff;color:#10223b;display:grid;place-items:center;padding:15px;font-size:14px;font-weight:800}.qr img{width:100%;height:100%;object-fit:contain}.paybox p{color:var(--muted);line-height:1.55}.note{font-size:12px;color:#9db4d2}
+footer{border-top:1px solid #087bff;padding:28px 0;text-align:center;color:var(--muted)}footer strong{color:var(--cyan)}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#000c;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-card{width:min(460px,100%);background:#071326;border:1px solid #1a9cff;border-radius:18px;padding:24px;box-shadow:0 0 45px #087bff66}.modal-card h2{margin-top:0}.modal-card label{display:block;margin:13px 0 6px;color:#c8dcf8}.modal-card input{width:100%;padding:13px;border-radius:9px;border:1px solid #2866a8;background:#020914;color:white}.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-actions button{flex:1}.secondary{background:#14243b;color:#dceaff;border:1px solid #315274;border-radius:10px;padding:12px;cursor:pointer}.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+@media(max-width:850px){nav{gap:12px}.cards{grid-template-columns:repeat(2,1fr)}.hero-art{right:0;opacity:.28;width:55%}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.brand{font-size:20px}nav{order:3;width:100%;justify-content:space-between;font-size:12px;padding:5px 0}.login{padding:10px 13px}.hero{min-height:370px}.hero-inner{padding:42px 0}.hero p{font-size:15px}.cards{gap:10px}.card{padding:17px 10px}.card h3{font-size:16px}.howpay{grid-template-columns:1fr}.features{gap:9px}.feature{padding:13px 8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="crest">♛</span><span>SWAYX6 <em>FF</em><small>PREMIUM SENSI HUB</small></span></a>
+  <nav><a href="#">⌂ Home</a><a href="#sensi">◎ Sensi</a><a href="#about">♙ About</a><a href="#payment">☎ Contact</a><a href="#admin">♛ Admin</a></nav>
+  <a class="login" href="#sensi">Login</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-inner">
+  <div class="eyebrow">⚡ THE PREMIUM GAMING EXPERIENCE</div>
+  <h1>SWAYX6 <span>FF</span></h1>
+  <h2 style="font-size:clamp(25px,4vw,42px);margin:0;font-style:italic">Premium <span style="color:var(--cyan)">Sensi</span> Hub</h2>
+  <p>Play Like A Pro. Choose your device, get your sensitivity pack and take your gameplay to the next level.</p>
+  <div class="perks"><span>Best Sensi</span><span>Secure Payment</span><span>Quick Support</span></div>
+  <a class="cta" href="#sensi">Explore Sensi&nbsp; →</a>
+</div><div class="hero-art" aria-hidden="true">♛</div></section>
+
+<section id="sensi"><div class="wrap">
+  <h2 class="section-title">Our <span>Premium Sensi Packs</span></h2><p class="sub">Choose Your Device &amp; Get Your Sensitivity Pack</p>
+  <div class="cards">
+    <article class="card"><div class="device">🇧🇷</div><h3>Brazilian Sensi</h3><p>Pro Level Settings</p><div class="price">₹99</div><button class="buy" data-pack="Brazilian Sensi">Buy Now →</button></article>
+    <article class="card"><div class="device"></div><h3>iPhone Sensi</h3><p>Smooth &amp; Perfect</p><div class="price">₹99</div><button class="buy" data-pack="iPhone Sensi">Buy Now →</button></article>
+    <article class="card"><div class="device">V</div><h3>Vivo Sensi</h3><p>Ultra Performance</p><div class="price">₹99</div><button class="buy" data-pack="Vivo Sensi">Buy Now →</button></article>
+    <article class="card"><div class="device">S</div><h3>Samsung Sensi</h3><p>Pro Settings</p><div class="price">₹99</div><button class="buy" data-pack="Samsung Sensi">Buy Now →</button></article>
+    <article class="card"><div class="device">R</div><h3>Realme Sensi</h3><p>Headshot Settings</p><div class="price">₹99</div><button class="buy" data-pack="Realme Sensi">Buy Now →</button></article>
+  </div>
+  <div class="features" id="about">
+    <div class="feature"><i>⚡</i><b>Quick Delivery</b><small>After payment verification</small></div>
+    <div class="feature"><i>♢</i><b>Secure Payment</b><small>Pay using your UPI app</small></div>
+    <div class="feature"><i>🎧</i><b>Support</b><small>Help when you need it</small></div>
+    <div class="feature"><i>♛</i><b>Premium Quality</b><small>Device-specific packs</small></div>
+  </div>
+</div></section>
+
+<section id="payment"><div class="wrap howpay">
+  <div class="panel"><h2>How It <span style="color:var(--cyan)">Works?</span></h2>
+    <ol class="steps"><li><span class="num">1</span> Choose your Sensi pack</li><li><span class="num">2</span> Scan the official payment QR</li><li><span class="num">3</span> Send payment reference for verification</li><li><span class="num">4</span> Get your Sensi after payment confirmation</li></ol>
+  </div>
+  <div class="panel paybox"><h2>Premium Sensi <span style="color:var(--cyan)">₹99</span></h2>
+    <div class="qr"><img src="payment-qr.png" alt="अपना असली UPI payment QR यहाँ payment-qr.png नाम से लगाएँ" onerror="this.style.display='none';this.parentElement.innerHTML='अपना असली UPI QR यहाँ लगाएँ<br><small>payment-qr.png</small>'"></div>
+    <b>UPI Payment</b><p>ऊपर दिए गए QR को अपने UPI ऐप से स्कैन करें। पेमेंट के बाद नीचे अपनी जानकारी भरें।</p>
+    <p class="note">ध्यान दें: QR लगाने और पेमेंट verify करने के बाद ही Sensi भेजें। पेमेंट की पुष्टि Admin द्वारा बैंक/UPI ऐप में जाँच के बाद होगी।</p>
+    <button class="buy" id="proofBtn">Submit Payment Details →</button>
+  </div>
+</div></section>
+<section id="admin" style="padding-top:0"><div class="wrap panel" style="text-align:center"><h2>Need Help?</h2><p style="color:var(--muted)">Payment या Sensi से जुड़ी सहायता के लिए अपने आधिकारिक WhatsApp support लिंक को यहाँ जोड़ें।</p><span class="note">Admin: अपना QR, UPI ID और support number जोड़कर वेबसाइट publish करें।</span></div></section>
+</main>
+<footer><div class="wrap"><strong>SWAYX6 FF</strong> — Play Better • Aim Higher • Win More<br><small>© 2026 SWAYX6 FF. All rights reserved.</small></div></footer>
+
+<div class="modal" id="modal"><div class="modal-card">
+  <button class="close" id="close" aria-label="Close">×</button><h2>Payment Verification Request</h2><p id="selectedPack" style="color:var(--cyan);font-weight:bold">Selected pack</p><p style="color:#d7e9ff">नीचे QR स्कैन करके ₹99 पेमेंट करें, फिर UTR भरें।</p><div class="qr" style="width:210px;height:210px;margin:10px auto"><img src="payment-qr.png" alt="SWAYX6 FF payment QR"></div>
+  <label for="buyerName">Your name</label><input id="buyerName" placeholder="Enter your name">
+  <label for="buyerContact">WhatsApp number</label><input id="buyerContact" placeholder="Enter WhatsApp number">
+  <label for="utr">UPI Transaction ID / UTR</label><input id="utr" placeholder="Enter payment reference">
+  <div class="modal-actions"><button class="secondary" id="cancel">Cancel</button><button class="buy" id="send">Send Details</button></div>
+  <p class="note">आपकी पेमेंट जानकारी WhatsApp पर SWAYX6 FF को भेजी जाएगी। Sensi, पेमेंट की पुष्टि के बाद दी जाएगी।</p>
+</div></div>
+<script>
+const modal=document.getElementById('modal'),packLabel=document.getElementById('selectedPack');
+document.querySelectorAll('.buy[data-pack]').forEach(btn=>btn.addEventListener('click',()=>{packLabel.textContent=btn.dataset.pack+' — ₹99';modal.classList.add('show')}));
+document.getElementById('proofBtn').addEventListener('click',()=>{packLabel.textContent='Premium Sensi — ₹99';modal.classList.add('show')});
+function closeModal(){modal.classList.remove('show')}
+document.getElementById('close').onclick=closeModal;document.getElementById('cancel').onclick=closeModal;
+document.getElementById('send').addEventListener('click',()=>{
+ const name=document.getElementById('buyerName').value.trim(),contact=document.getElementById('buyerContact').value.trim(),utr=document.getElementById('utr').value.trim();
+ if(!name||!contact||!utr){alert('कृपया नाम, WhatsApp नंबर और UTR भरें।');return}
+ // Replace 91XXXXXXXXXX with your official WhatsApp number (country code + number, digits only).
+ const supportNumber='918962497435';
+ if(supportNumber.includes('X')){alert('WhatsApp support number सेट नहीं है।');return}
+ const msg=`SWAYX6 FF Payment Details%0APack: ${encodeURIComponent(packLabel.textContent)}%0AName: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(contact)}%0AUPI UTR: ${encodeURIComponent(utr)}`;
+ window.open(`https://wa.me/${supportNumber}?text=${msg}`,'_blank');
+});
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+</script>
+</body></html>
