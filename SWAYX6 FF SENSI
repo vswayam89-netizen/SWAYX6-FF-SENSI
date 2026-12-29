@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWAYX6 FF SENSI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030916;color:white;
+ font-family:Arial,sans-serif;
+ padding:18px;
+}
+.app{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 5px}
+.logo{font-size:38px;font-weight:1000;color:#fff;
+ text-shadow:0 0 15px #008cff,0 0 30px #008cff}
+.logo span{color:#20e5ff}
+header p{color:#7bdcff;letter-spacing:3px;font-size:11px}
+.hero,.panel{
+ background:linear-gradient(140deg,#102c52,#071225);
+ border:1px solid #087cff;border-radius:18px;
+ padding:20px;margin-bottom:16px;
+ box-shadow:0 0 18px #007bff22;
+}
+.hero h2{margin:0 0 8px}
+.hero p{color:#9db9d8;font-size:13px;line-height:1.5}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{
+ background:#0b1b35;border:1px solid #087cff;
+ color:white;padding:18px 8px;border-radius:13px;
+ font-weight:bold;cursor:pointer;
+}
+.cat.active{background:linear-gradient(120deg,#0756b8,#00bde8);
+ box-shadow:0 0 18px #00aaff}
+input,select{
+ background:#061329;color:white;border:1px solid #1764a5;
+ border-radius:9px;padding:12px;width:100%;margin:6px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.preset{background:#0b1b35;border:1px solid #174875;
+ padding:13px;border-radius:12px}
+.preset h3{font-size:14px;color:#52dfff}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.val{background:#061329;text-align:center;padding:9px 2px;border-radius:7px}
+.val b{display:block;color:#26dfff;font-size:16px}
+.val small{font-size:9px;color:#9bb4d3}
+.copy{
+ width:100%;padding:11px;margin-top:12px;
+ border:0;border-radius:8px;background:#13caff;
+ color:#00152b;font-weight:bold;cursor:pointer
+}
+.note{color:#8ba5c5;font-size:11px;line-height:1.5}
+@media(max-width:560px){
+ .categories{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .cat{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">SWAYX6 <span>FF</span> SENSI</div>
+ <p>BLUE DANGER MODE • HEADSHOT SETTINGS</p>
+</header>
+
+<section class="hero">
+ <h2>🔥 FIND YOUR HEADSHOT SENSI</h2>
+ <p>Choose your device category and play style.
+ Explore 100 sensitivity presets in each category.</p>
+</section>
+
+<div class="categories">
+ <button class="cat active" data-cat="MEDIUM DEVICE">⚡ MEDIUM DEVICE</button>
+ <button class="cat" data-cat="PREMIUM DEVICE">💎 PREMIUM DEVICE</button>
+ <button class="cat" data-cat="YOUR MOBILE">📱 YOUR MOBILE</button>
+</div>
+
+<section class="panel">
+ <h3 id="heading">MEDIUM DEVICE SENSI</h3>
+ <input id="phone" placeholder="Enter your mobile model" style="display:none">
+ <input id="search" placeholder="Search sensitivity preset...">
+ <select id="style">
+  <option>All Styles</option>
+  <option>One Tap</option>
+  <option>Drag Headshot</option>
+  <option>Fast Drag</option>
+ </select>
+ <div class="grid" id="results"></div>
+ <p class="note">Sensitivity is a starting point, not a guaranteed headshot. Adjust according to your phone, FPS, DPI and HUD.</p>
+</section>
+</div>
+
+<script>
+let category="MEDIUM DEVICE";
+const styles=["One Tap","Drag Headshot","Fast Drag"];
+
+function preset(i){
+ let base=category==="PREMIUM DEVICE"?175:
+          category==="YOUR MOBILE"?168:160;
+ let shift=(i*7)%25;
+ return {
+  name:styles[(i-1)%3]+" #"+i,
+  style:styles[(i-1)%3],
+  values:[
+   Math.min(200,base+shift),
+   Math.min(200,base-8+shift),
+   Math.min(200,base-18+shift),
+   Math.min(200,base-27+shift),
+   Math.min(200,base-42+shift),
+   Math.min(200,base-12+shift)
+  ]
+ };
+}
+
+function render(){
+ document.getElementById("heading").textContent=category+" SENSI";
+ document.getElementById("phone").style.display=
+ category==="YOUR MOBILE"?"block":"none";
+
+ let q=document.getElementById("search").value.toLowerCase();
+ let filter=document.getElementById("style").value;
+ let html="";
+
+ for(let i=1;i<=100;i++){
+  let p=preset(i);
+  if(!p.name.toLowerCase().includes(q))continue;
+  if(filter!=="All Styles"&&p.style!==filter)continue;
+
+  let labels=["General","Red Dot","2x Scope","4x Scope","Sniper","Free Look"];
+  html+=`<div class="preset">
+   <h3>${p.name}</h3>
+   <div class="values">
+    ${p.values.map((v,j)=>`
+     <div class="val"><b>${v}</b><small>${labels[j]}</small></div>
+    `).join("")}
+   </div>
+   <button class="copy" onclick="copyPreset(${i})">COPY SENSITIVITY</button>
+  </div>`;
+ }
+ document.getElementById("results").innerHTML=
+ html||"<p>No preset found.</p>";
+}
+
+function copyPreset(i){
+ let p=preset(i);
+ let phone=document.getElementById("phone").value;
+ let labels=["General","Red Dot","2x Scope","4x Scope","Sniper","Free Look"];
+ let txt="SWAYX6 FF SENSI\n"+category+
+ (phone?"\nMobile: "+phone:"")+"\n"+p.name+"\n";
+ p.values.forEach((v,j)=>txt+=labels[j]+": "+v+"\n");
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(txt)
+   .then(()=>alert("Sensitivity copied!"))
+   .catch(()=>prompt("Copy sensitivity:",txt));
+ }else prompt("Copy sensitivity:",txt);
+}
+
+document.querySelectorAll(".cat").forEach(btn=>{
+ btn.onclick=()=>{
+  category=btn.dataset.cat;
+  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+ };
+});
+document.getElementById("search").oninput=render;
+document.getElementById("style").onchange=render;
+render();
+</script>
+</body>
+</html>
